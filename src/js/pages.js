@@ -1,0 +1,13 @@
+import '../pages/languages/languages.module.js'
+import '../pages/languages/languages.component.js'
+
+import '../pages/signIn/signIn.module.js'
+import '../pages/signIn/signIn.component.js'
+
+import '../pages/users/users.module.js'
+import '../pages/users/users.component.js'
+
+import '../pages/votes/votes.module.js'
+import '../pages/votes/votes.component.js'
+
+angular.module('Pages', ['languages', 'signIn', 'users', 'votes']);

@@ -1,0 +1,70 @@
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="input-group">
+                <span class="input-group-text" id="basic-addon1">
+                    <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </span>
+                <input type="text" class="form-control" ng-model="search" placeholder="Search" aria-label="Search">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <input type="text" class="form-control" ng-model="new.title" placeholder="Title" aria-label="Title">
+        </div>
+        <div class="col-md-3">
+            <input type="text" ng-model="new.tag" uib-typeahead="tag as tag.value for tag in tags | filter:{value:$viewValue} | limitTo:8" class="form-control" typeahead-min-length="0">
+        </div>
+        <div class="col-md-3">
+            <input type="text" ng-model="new.city" uib-typeahead="city as city.name for city in cities | filter:{value:$viewValue} | limitTo:8" class="form-control" typeahead-min-length="0">
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary" ng-click="newFn()">New</button>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="table-responsive">
+        <table class="table table-centered table-nowrap mb-0 rounded">
+            <thead class="thead-light">
+                <tr>
+                    <th class="border-0 rounded-start">Id</th>
+                    <th class="border-0">Title</th>
+                    <th class="border-0">State</th>
+                    <th class="border-0">Tag</th>
+                    <th class="border-0">Nb votes</th>
+                    <th class="border-0">City</th>
+                    <th class="border-0">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="n in votes | filter:search">
+                    <td>{{n.id}}</td>
+                    <td>
+                        {{n.title}}
+                    </td>
+                    <td>
+                        <input type="checkbox" ng-model="n.state" ng-change="changeStateFn(n.id, n.state)" />
+                    </td>
+                    <td>{{n.tag.text}}</td>
+                    <td>{{n.nb_votes}}</td>
+                    <td>{{n.city}}</td>
+                    <td>
+                        <button class="btn btn-primary" ng-click="edit()">edit</button>
+                        <button class="btn btn-primary" ng-click="delFn(n.id)">Del</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="input-group">
+                <span class="input-group-text" id="basic-addon1">
+                    <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </span>
+                <input type="text" class="form-control" ng-model="search" placeholder="Search" aria-label="Search">
+            </div>
+        </div>
+        <div class="col-md-3 offset-md-5">
+            <input class="form-control" type="password" placeholder="Password" ng-model="password">
+        </div>
+        <div class="col-md-1">
+            <button class="btn btn-primary padding-right" ng-click="save()">Save</button>
+        </div>
+    </div>
+</div>
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="row">
+        <div class="col-md-3 ">
+            <input ng-model="key" class="form-control" placeholder="New key">
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary padding-right" ng-click="add()">Add</button>
+        </div>
+    </div>
+</div>
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="table-responsive">
+        <div class="row row-striped text-df">
+            <div class="col-md-3">
+                KEY
+            </div>
+            <div class="col-md-3">
+                EN
+            </div>
+            <div class="col-md-3">
+                CN
+            </div>
+            <div class="col-md-3">
+                RU
+            </div>
+        </div>
+        <div class="row row-striped padding-tb" ng-repeat="n in keys | filter:search">
+            <div class="col-md-3">
+                {{n.key}}
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" ng-model="n.values['en']">
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" ng-model="n.values['cn']">
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" ng-model="n.values['ru']">
+            </div>
+        </div>
+    </div>
+</div>

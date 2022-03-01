@@ -1,0 +1,51 @@
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="row margin-top-xl margin-bottom-xl row-striped">
+        <div class="col-3">
+            <div class="input-group">
+                <span class="input-group-text" id="basic-addon1">
+                    <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </span>
+                <input type="text" class="form-control" ng-model="search" placeholder="Search" aria-label="Search">
+            </div>
+        </div>
+        <div class="col-3">
+            <button class="btn btn-primary padding-right" ng-click="searchFn()">Search</button>
+        </div>
+    </div>
+</div>
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="table-responsive">
+        <table class="table table-centered table-nowrap mb-0 rounded">
+            <thead class="thead-light">
+                <tr>
+                    <th class="border-0 rounded-start">Id</th>
+                    <th class="border-0">Name</th>
+                    <th class="border-0">Role</th>
+                    <th class="border-0">City</th>
+                    <th class="border-0">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="n in users | filter:search">
+                    <td>{{n.id}}</td>
+                    <td>
+                        <img class="me-2 image image-small rounded-circle" alt="Image placeholder" src="{{n.userImg}}"> {{n.name}}
+                    </td>
+                    <td>{{n.roles}}</td>
+                    <td>{{n.city}}</td>
+                    <td>
+                        <button class="btn btn-primary padding-right" ng-click="edit()">edit</button>
+                        <button class="btn btn-primary padding-right" ng-click="del()">Del</button>
+                        <button class="btn btn-primary padding-right" ng-click="blacklist()">Blacklist</button>
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
