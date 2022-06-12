@@ -1,37 +1,43 @@
 const path = require('path');
 const CopyPlugin = require("copy-webpack-plugin");
+const webpack = require('webpack');
 
 module.exports = {
     entry: './src/index.js',
     mode: 'development',
+    devServer: {
+        static: './dist',
+    },
     output: {
         filename: 'bundle.js',
         path: path.resolve(__dirname, 'dist'),
+        clean: true,
+        publicPath: '/',
     },
     module: {
         rules: [{
-                test: /\.css$/i,
-                use: ['style-loader', 'css-loader'],
-            },
-            {
-                test: /\.(png|svg|jpg|jpeg|gif)$/i,
-                type: 'asset/resource',
-            },
-            {
-                test: /\.js$/,
-                exclude: /node_modules/,
-                loader: "babel-loader"
-            },
-            {
-                test: /\.html$/,
-                exclude: /\.lazy\.html$/,
-                use: [{
-                    loader: 'html-loader',
-                    options: {
-                        minimize: true,
-                    },
-                }, ],
-            }
+            test: /\.css$/i,
+            use: ['style-loader', 'css-loader'],
+        },
+        {
+            test: /\.(png|svg|jpg|jpeg|gif)$/i,
+            type: 'asset/resource',
+        },
+        {
+            test: /\.js$/,
+            exclude: /node_modules/,
+            loader: "babel-loader"
+        },
+        {
+            test: /\.html$/,
+            exclude: /\.lazy\.html$/,
+            use: [{
+                loader: 'html-loader',
+                options: {
+                    minimize: true,
+                },
+            },],
+        }
         ],
     },
     watch: true,
@@ -51,5 +57,10 @@ module.exports = {
                 { from: "src/pages/index.html", to: "index.html" },
             ]
         }),
+        new webpack.ProvidePlugin({
+            jQuery: 'jquery',
+            $: 'jquery',
+            jquery: 'jquery'
+        })
     ]
 };

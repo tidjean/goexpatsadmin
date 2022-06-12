@@ -1,3 +1,2 @@
 @import 'css/volt.css';
-
-/* @import 'css/main.css'; */
+@import '~quill/dist/quill.snow.css';

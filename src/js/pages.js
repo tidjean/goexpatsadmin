@@ -10,4 +10,9 @@ import '../pages/users/users.component.js'
 import '../pages/votes/votes.module.js'
 import '../pages/votes/votes.component.js'
 
-angular.module('Pages', ['languages', 'signIn', 'users', 'votes']);
+import '../pages/contents/contents.module.js'
+import '../pages/contents/contents.component.js'
+import '../pages/contents/formContent.module.js'
+import '../pages/contents/formContent.component.js'
+
+angular.module('Pages', ['languages', 'signIn', 'users', 'votes', 'contents', 'formContent']);
