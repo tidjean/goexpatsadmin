@@ -1,7 +1,7 @@
 angular.
     module('formContent').
     component('formContent', {
-        templateUrl: '/pages/formContent',
+        templateUrl: '/admin/pages/formContent',
         controller: function formContentController(ApiService, $scope, UserService, $location, $routeParams) {
             var user = UserService.get()
             if (user == null) {

@@ -1,17 +1,17 @@
 angular.module('GoExpatsApp').factory('ApiService', function (UserService, $http) {
 
-    let bo = 'https://www.goexpats.com/index.php?option=com_goexpatsapi&'
+    let bo = 'https://www.goexpats.com/api/'
 
     var apiservice = {}
 
-    //GET
+    //GET 
     apiservice.get = (object, action, extra = null) => {
         var user = UserService.get()
-        var url = bo + "object=" + object + "&action=" + action
+        var url = bo + object + "/" + action + '/'
+        url += "?code=" + ((user != null) ? user.wechatid : '')
         if (extra != null) {
             url += extra
         }
-        url += "&code=" + ((user != null) ? user.wechatid : '')
         return $http({
             method: "GET",
             url
@@ -24,7 +24,7 @@ angular.module('GoExpatsApp').factory('ApiService', function (UserService, $http
         return $http({
             method: "POST",
             data,
-            url: bo + "object=" + object + "&action=" + action + "&code=" + ((user != null) ? user.wechatid : ''),
+            url: bo + object + "/" + action + "/?code=" + ((user != null) ? user.wechatid : ''),
         })
     }
 

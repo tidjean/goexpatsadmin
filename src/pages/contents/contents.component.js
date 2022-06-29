@@ -1,7 +1,7 @@
 angular.
     module('contents').
     component('contents', {
-        templateUrl: '/pages/contents',
+        templateUrl: '/admin/pages/contents',
         controller: function contentsController(ApiService, $scope, UserService, $location) {
             var user = UserService.get()
             if (user == null) {

@@ -1,7 +1,7 @@
 angular.
     module('languages').
     component('languages', {
-        templateUrl: '/pages/languages',
+        templateUrl: '/admin/pages/languages',
         controller: function LanguageController(ApiService, $scope, UserService, $location) {
             var user = UserService.get()
             if (user == null) {

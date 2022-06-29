@@ -2,6 +2,8 @@ const path = require('path');
 const CopyPlugin = require("copy-webpack-plugin");
 const webpack = require('webpack');
 
+const ASSET_PATH = '/admin';
+
 module.exports = {
     entry: './src/index.js',
     mode: 'development',
@@ -12,7 +14,7 @@ module.exports = {
         filename: 'bundle.js',
         path: path.resolve(__dirname, 'dist'),
         clean: true,
-        publicPath: '/',
+        publicPath: ASSET_PATH,
     },
     module: {
         rules: [{
@@ -50,6 +52,9 @@ module.exports = {
         poll: 1000
     },
     plugins: [
+        new webpack.DefinePlugin({
+            'process.env.ASSET_PATH': JSON.stringify(ASSET_PATH),
+        }),
         new CopyPlugin({
             patterns: [
                 { from: "src/pages/**/*.html", to: "pages/[name][ext]" },

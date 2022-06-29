@@ -1,7 +1,5 @@
 var GoExpatsApp = angular.module('GoExpatsApp', ['ngRoute', 'Templates', 'Pages']);
 
-let bo = 'https://www.goexpats.com/index.php?option=com_goexpatsapi&'
-
 angular.
     module('GoExpatsApp').
     config(function config($routeProvider) {
