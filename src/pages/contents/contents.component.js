@@ -1,7 +1,9 @@
+import config from '../../js/conf.js'
+
 angular.
     module('contents').
     component('contents', {
-        templateUrl: '/admin/pages/contents',
+        templateUrl: config.rootPath + 'pages/contents',
         controller: function contentsController(ApiService, $scope, UserService, $location) {
             var user = UserService.get()
             if (user == null) {

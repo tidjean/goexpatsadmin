@@ -1,6 +1,6 @@
 angular.module('GoExpatsApp').factory('ApiService', function (UserService, $http) {
 
-    let bo = 'https://www.goexpats.com/api/'
+    let bo = 'https://dev.goexpats.com/api/'
 
     var apiservice = {}
 

@@ -1,7 +1,9 @@
+import config from '../../js/conf.js'
+
 angular.
     module('formContent').
     component('formContent', {
-        templateUrl: '/admin/pages/formContent',
+        templateUrl: config.rootPath + 'pages/formContent',
         controller: function formContentController(ApiService, $scope, UserService, $location, $routeParams) {
             var user = UserService.get()
             if (user == null) {

@@ -1,8 +1,10 @@
-const path = require('path');
-const CopyPlugin = require("copy-webpack-plugin");
-const webpack = require('webpack');
+const path = require('path')
+const CopyPlugin = require("copy-webpack-plugin")
+const webpack = require('webpack')
+const HtmlWebpackPlugin = require('html-webpack-plugin');
 
-const ASSET_PATH = '/admin';
+const config = require('./src/js/conf.js')
+const ASSET_PATH = config.rootPath;
 
 module.exports = {
     entry: './src/index.js',
@@ -52,14 +54,15 @@ module.exports = {
         poll: 1000
     },
     plugins: [
-        new webpack.DefinePlugin({
-            'process.env.ASSET_PATH': JSON.stringify(ASSET_PATH),
+        new HtmlWebpackPlugin({
+            template: 'src/pages/index.ejs',
+            templateParameters: config,
         }),
         new CopyPlugin({
             patterns: [
                 { from: "src/pages/**/*.html", to: "pages/[name][ext]" },
                 { from: "src/templates/**/*.html", to: "templates/[name][ext]" },
-                { from: "src/pages/index.html", to: "index.html" },
+                // { from: "src/pages/index.html", to: "index.html" },
             ]
         }),
         new webpack.ProvidePlugin({

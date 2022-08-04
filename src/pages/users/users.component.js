@@ -1,7 +1,9 @@
+import config from '../../js/conf.js'
+
 angular.
     module('users').
     component('users', { // This name is what AngularJS uses to match to the `<phone-list>` element.
-        templateUrl: '/admin/pages/users',
+        templateUrl: config.rootPath + 'pages/users',
         controller: function UsersController($http, $scope, UserService) {
             var user = UserService.get()
             if (user == null) {

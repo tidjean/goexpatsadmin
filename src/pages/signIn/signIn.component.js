@@ -1,7 +1,9 @@
+import config from '../../js/conf.js'
+
 angular.
     module('signIn').
     component('signin', { // This name is what AngularJS uses to match to the `<phone-list>` element.
-        templateUrl: '/admin/pages/signIn',
+        templateUrl: config.rootPath + 'pages/signIn',
         controller: function SignInController(UserService, ApiService, $scope, $location) {
             let that = this
 

@@ -1,7 +1,9 @@
+import config from '../../js/conf.js'
+
 angular.
     module('languages').
     component('languages', {
-        templateUrl: '/admin/pages/languages',
+        templateUrl: config.rootPath + 'pages/languages',
         controller: function LanguageController(ApiService, $scope, UserService, $location) {
             var user = UserService.get()
             if (user == null) {

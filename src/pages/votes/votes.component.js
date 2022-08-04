@@ -1,7 +1,9 @@
+import config from '../../js/conf.js'
+
 angular.
     module('votes').
     component('votes', {
-        templateUrl: '/admin/pages/votes',
+        templateUrl: config.rootPath + 'pages/votes',
         controller: function LanguageController(ApiService, $scope, UserService, $location) {
             var user = UserService.get()
             if (user == null) {
