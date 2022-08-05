@@ -20,7 +20,7 @@ angular.
 
                 function searchFn() {
                     ApiService.get("content", "search", "&q=" + $scope.search).then(r => {
-                        $scope.contents = [].concat(r.data.obj.places, r.data.obj.events, r.data.obj.classifieds)
+                        $scope.contents = [].concat(r.data.obj.places, r.data.obj.events, r.data.obj.classifieds, r.data.obj.articles)
                     });
                 }
 

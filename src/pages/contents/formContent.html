@@ -1,24 +1,63 @@
 <div class="bg-white rounded shadow p-2 mb-4 mt-4">
     <div class="row">
         <div class="col-md-3">
-            <div class="input-group">
-                <input type="text" class="form-control" ng-model="content.title" placeholder="Search"
-                    aria-label="Search">
+            <div>
+                <label for="title" class="form-label">Title</label>
+                <input id="title" type="text" class="form-control" ng-model="content.title" placeholder="Title"
+                    aria-label="Title">
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="input-group">
-                <input type="text" class="form-control" ng-model="content.title" placeholder="Search"
-                    aria-label="Search">
-            </div>
-        </div>
+
     </div>
 </div>
 
 <div class="bg-white rounded shadow p-2 mb-4 mt-4">
     <div class="row">
-
         <ng-quill-editor ng-model="content.introtext">
         </ng-quill-editor>
+    </div>
+</div>
+
+<div class="bg-white rounded shadow p-2 mb-4 mt-4" ng-if="type == 'article'">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="input-group">
+                <input type="text" class="form-control" ng-model="$parent.referenceArticle"
+                    placeholder="Get from reference" aria-label="Get from refere">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary" type="button" disabled ng-if="$parent.loadingGetReference">
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span class="ms-1">Loading...</span>
+            </button>
+            <button class="btn btn-primary" ng-click="getReferenceFn()"
+                ng-if="!$parent.loadingGetReference">Get</button>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary" ng-click="getScopeFn()">scope</button>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div nv-file-drop uploader="uploader" class=" bg-gray dotted well my-drop-zone">
+        Drop your media here or <input type="file" nv-file-select uploader="uploader" /><br />
+    </div>
+    <ul>
+        <li ng-repeat="item in uploader.queue">
+            <div ng-show="uploader.isHTML5" ng-thumb="{file: item._file, height: 100}">
+                <canvas width="166.66666666666669" height="100"></canvas>
+            </div>
+            <span ng-bind="item.file.name"></span><br />
+        </li>
+    </ul>
+</div>
+
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="row">
+        <div class="col-md-2" ng-repeat="item in content.medias">
+            <img ng-src="{{item.src}}" alt="{{item.src}}">
+        </div>
     </div>
 </div>

@@ -1,1 +1,1 @@
-angular.module('contents', []);
+angular.module('contents', ['angularFileUpload']);

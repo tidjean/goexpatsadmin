@@ -29,6 +29,7 @@
         "@popperjs/core": "^2.11.5",
         "angular": "1.8.x",
         "angular-animate": "^1.8.3",
+        "angular-file-upload": "^2.6.1",
         "angular-route": "1.8.x",
         "angular-summernote": "^0.8.1",
         "angular-touch": "^1.8.2",

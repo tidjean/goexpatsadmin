@@ -15,6 +15,7 @@ import 'angular-ui-bootstrap';
 import 'angular-sanitize'
 import 'bootstrap';
 import 'ng-quill';
+import 'angular-file-upload'
 
 import './js/app.js'
 import './js/templates.js'
