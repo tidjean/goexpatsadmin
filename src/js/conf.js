@@ -1,4 +1,4 @@
 module.exports = {
     rootPath: '/',
-    apiUrl: 'https://dev.goexpats.com/api/',
+    apiUrl: 'https://www.goexpats.com/api/',
 }

@@ -56,6 +56,7 @@ module.exports = {
     plugins: [
         new HtmlWebpackPlugin({
             template: 'src/pages/index.ejs',
+            rootPath: ASSET_PATH,
             templateParameters: config,
         }),
         new CopyPlugin({

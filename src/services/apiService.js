@@ -1,6 +1,8 @@
+import config from '../js/conf.js'
 angular.module('GoExpatsApp').factory('ApiService', function (UserService, $http) {
 
-    let bo = 'https://dev.goexpats.com/api/'
+
+    let bo = config.apiUrl;
 
     var apiservice = {}
 
