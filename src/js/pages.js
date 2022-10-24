@@ -15,4 +15,7 @@ import '../pages/contents/contents.component.js'
 import '../pages/contents/formContent.module.js'
 import '../pages/contents/formContent.component.js'
 
-angular.module('Pages', ['languages', 'signIn', 'users', 'votes', 'contents', 'formContent']);
+import '../pages/cities/cities.module.js'
+import '../pages/cities/cities.component.js'
+
+angular.module('Pages', ['languages', 'signIn', 'users', 'votes', 'contents', 'formContent', 'cities']);

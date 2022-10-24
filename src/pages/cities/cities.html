@@ -1,0 +1,123 @@
+<div class="toast" style="position: fixed; right: 10px; bottom: 10px;" id="saved">
+    <div class="toast-header">
+        <strong class="me-auto">Notification</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body">
+        <p>Saved</p>
+    </div>
+</div>
+
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="row">
+        <div class="col-md-3 ">
+            <input ng-model="key" class="form-control" placeholder="New key">
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary padding-right" ng-click="add()">Add</button>
+        </div>
+    </div>
+</div>
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <div class="table-responsive">
+        <div class="row row-striped text-df" ng-hover="setActive(n.id)">
+            <div class="col-md-2 text-center">
+                City name
+            </div>
+            <div class="col-md-1 text-center">
+                API
+            </div>
+            <div class="col-md-1 text-center">
+                Official Account
+            </div>
+            <div class="col-md-1 text-center">
+                Latitude
+            </div>
+            <div class="col-md-1 text-center">
+                Longitude
+            </div>
+            <div class="col-md-1 text-center">
+                Light Version
+            </div>
+            <div class="col-md-2 text-center">
+                Share home Image
+            </div>
+            <div class="col-md-1 text-center">
+                Status
+            </div>
+            <div class="col-md-1 text-center">
+                Sort
+            </div>
+            <div class="col-md-1 text-center">
+                Action
+            </div>
+        </div>
+        <div class="row row-striped padding-tb margin-tb" ng-repeat="n in cities">
+            <div class="col-md-2">
+                <input class="form-control" ng-model="n.name">
+            </div>
+            <div class="col-md-1">
+                <input class="form-control" ng-model="n.api">
+            </div>
+            <div class="col-md-1">
+                <input class="form-control" ng-model="n.official_account">
+            </div>
+            <div class="col-md-1">
+                <input class="form-control" ng-model="n.latitude">
+            </div>
+            <div class="col-md-1">
+                <input class="form-control" ng-model="n.longitude">
+            </div>
+            <div class="col-md-1 text-center">
+                <input type="checkbox" ng-model="n.light"></input>
+            </div>
+            <div class="col-md-2 text-center">
+                <img ng-if="n.image" src="{{api}}{{n.image}}" style="width: 100px; height: 100px;" class="mb-2"></img>
+                <input type="file" name="file"
+                    onchange="angular.element(this).scope().uploadFile(files, angular.element(this)[0].attributes['data-city'].value)"
+                    data-city="{{n}}" />
+            </div>
+            <div class="col-md-1 text-center">
+                <input type="checkbox" ng-model="n.status"></input>
+            </div>
+            <div class="col-md-1">
+                <input class="form-control" ng-model="n.sort">
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary padding-right" ng-click="save(n)">Save</button>
+            </div>
+        </div>
+        <div class="row row-striped padding-tb margin-tb">
+            <div class="col-md-2">
+                <input class="form-control" ng-model="new.name" placeholder="New city">
+            </div>
+            <div class="col-md-1">
+                <input class="form-control" ng-model="new.api">
+            </div>
+            <div class="col-md-1">
+                <input class="form-control" ng-model="new.official_account">
+            </div>
+            <div class="col-md-1">
+                <input class="form-control" ng-model="new.latitude">
+            </div>
+            <div class="col-md-1">
+                <input class="form-control" ng-model="new.longitude">
+            </div>
+            <div class="col-md-1 text-center">
+                <input type="checkbox" ng-model="new.light"></input>
+            </div>
+            <div class="col-md-2">
+                <input type="file" name="file" onchange="uploadFile(files)" />
+            </div>
+            <div class="col-md-1 text-center">
+                <input type="checkbox" ng-model="new.status"></input>
+            </div>
+            <div class="col-md-1">
+                <input class="form-control" ng-model="new.sort">
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary padding-right" ng-click="save(new)">Create</button>
+            </div>
+        </div>
+    </div>
+</div>

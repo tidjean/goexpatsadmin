@@ -1,4 +1,6 @@
+const domain = 'www'
 module.exports = {
     rootPath: '/',
-    apiUrl: 'https://www.goexpats.com/api/',
+    apiUrl: 'https://' + domain + '.goexpats.com/api/',
+    mediaUrl: 'https://' + domain + '.goexpats.com/medias/'
 }
