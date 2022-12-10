@@ -25,6 +25,9 @@ angular.
             when('/content/:type/:id', {
                 template: '<form-content></form-content>'
             }).
+            when('/home', {
+                template: '<home></home>'
+            }).
             otherwise('/home');
 
         // $locationProvider.html5Mode(true);

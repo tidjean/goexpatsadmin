@@ -18,6 +18,25 @@
     </div>
 </div>
 
+
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <h2 class="h5 mb-4">General information</h2>
+
+    <div class="row">
+        <div class="mb-4">
+            <label class="my-1 me-2" for="country">Category</label>
+            <select class="form-select" id="country" ng-model="content.tags[0].value" ng-if="type == 'place'">
+                <option selected>Choose a Category</option>
+                <option ng-repeat="tag in mainTags" value="{{tag.value}}">{{tag.text}}</option>
+            </select>
+            <select class="form-select" id="country" ng-model="content.tag" ng-if="type == 'article'">
+                <option selected>Choose a Category</option>
+                <option ng-repeat="tag in mainTags" value="{{tag.value}}">{{tag.text}}</option>
+            </select>
+        </div>
+    </div>
+</div>
+
 <div class="bg-white rounded shadow p-2 mb-4 mt-4" ng-if="type == 'article'">
     <div class="row">
         <div class="col-md-3">
@@ -31,11 +50,24 @@
                 <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                 <span class="ms-1">Loading...</span>
             </button>
-            <button class="btn btn-primary" ng-click="getReferenceFn()"
+            <button class="btn btn-primary" ng-click="$parent.getReferenceFn()"
                 ng-if="!$parent.loadingGetReference">Get</button>
         </div>
+    </div>
+    <div class="row mt-2" ng-if="type == 'article'">
         <div class="col-md-3">
-            <button class="btn btn-primary" ng-click="getScopeFn()">scope</button>
+            <div class="input-group">
+                <input type="text" class="form-control" ng-model="$parent.content.readmoreWechat"
+                    placeholder="wechat article link" aria-label="Get from refere">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary" type="button" disabled ng-if="$parent.loadingGetReference">
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span class="ms-1">Loading...</span>
+            </button>
+            <button class="btn btn-primary" ng-click="$parent.getReferenceReadMoreFn()"
+                ng-if="!$parent.loadingGetReference">Get</button>
         </div>
     </div>
 </div>
@@ -60,4 +92,15 @@
             <img ng-src="{{item.src}}" alt="{{item.src}}">
         </div>
     </div>
+</div>
+
+<div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <button class="btn btn-primary" ng-click="showScope()">Get scope</button>
+</div>
+
+<div class="bg-white rounded shadow p-2 mb-4 mt-4" ng-if="!loadingGetReference">
+    <button class="btn btn-primary" ng-click="save()">
+        <text ng-if="content.id > 0">Edit</text>
+        <text ng-if="content.id == 0">Create</text>
+    </button>
 </div>

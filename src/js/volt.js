@@ -17,7 +17,7 @@
 
 "use strict";
 const d = document;
-d.addEventListener("DOMContentLoaded", function(event) {
+d.addEventListener("DOMContentLoaded", function (event) {
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
@@ -45,15 +45,15 @@ d.addEventListener("DOMContentLoaded", function(event) {
             themeSettingsExpandEl.classList.add('show');
         }
 
-        themeSettingsEl.addEventListener('hidden.bs.collapse', function() {
+        themeSettingsEl.addEventListener('hidden.bs.collapse', function () {
             themeSettingsExpandEl.classList.add('show');
             window.localStorage.setItem('settings_expanded', false);
         });
 
-        themeSettingsExpandEl.addEventListener('click', function() {
+        themeSettingsExpandEl.addEventListener('click', function () {
             themeSettingsExpandEl.classList.remove('show');
             window.localStorage.setItem('settings_expanded', true);
-            setTimeout(function() {
+            setTimeout(function () {
                 themeSettingsCollapse.show();
             }, 300);
         });
@@ -69,63 +69,63 @@ d.addEventListener("DOMContentLoaded", function(event) {
 
     var sidebar = document.getElementById('sidebarMenu')
     if (sidebar && d.body.clientWidth < breakpoints.lg) {
-        sidebar.addEventListener('shown.bs.collapse', function() {
+        sidebar.addEventListener('shown.bs.collapse', function () {
             document.querySelector('body').style.position = 'fixed';
         });
-        sidebar.addEventListener('hidden.bs.collapse', function() {
+        sidebar.addEventListener('hidden.bs.collapse', function () {
             document.querySelector('body').style.position = 'relative';
         });
     }
 
     var iconNotifications = d.querySelector('.notification-bell');
     if (iconNotifications) {
-        iconNotifications.addEventListener('shown.bs.dropdown', function() {
+        iconNotifications.addEventListener('shown.bs.dropdown', function () {
             iconNotifications.classList.remove('unread');
         });
     }
 
-    [].slice.call(d.querySelectorAll('[data-background]')).map(function(el) {
+    [].slice.call(d.querySelectorAll('[data-background]')).map(function (el) {
         el.style.background = 'url(' + el.getAttribute('data-background') + ')';
     });
 
-    [].slice.call(d.querySelectorAll('[data-background-lg]')).map(function(el) {
+    [].slice.call(d.querySelectorAll('[data-background-lg]')).map(function (el) {
         if (document.body.clientWidth > breakpoints.lg) {
             el.style.background = 'url(' + el.getAttribute('data-background-lg') + ')';
         }
     });
 
-    [].slice.call(d.querySelectorAll('[data-background-color]')).map(function(el) {
+    [].slice.call(d.querySelectorAll('[data-background-color]')).map(function (el) {
         el.style.background = 'url(' + el.getAttribute('data-background-color') + ')';
     });
 
-    [].slice.call(d.querySelectorAll('[data-color]')).map(function(el) {
+    [].slice.call(d.querySelectorAll('[data-color]')).map(function (el) {
         el.style.color = 'url(' + el.getAttribute('data-color') + ')';
     });
 
     //Tooltips
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-    var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl)
     })
 
 
     // Popovers
     var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
-    var popoverList = popoverTriggerList.map(function(popoverTriggerEl) {
+    var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
         return new bootstrap.Popover(popoverTriggerEl)
     })
 
 
     // Datepicker
     var datepickers = [].slice.call(d.querySelectorAll('[data-datepicker]'))
-    var datepickersList = datepickers.map(function(el) {
+    var datepickersList = datepickers.map(function (el) {
         return new Datepicker(el, {
             buttonClass: 'btn'
         });
     })
 
     if (d.querySelector('.input-slider-container')) {
-        [].slice.call(d.querySelectorAll('.input-slider-container')).map(function(el) {
+        [].slice.call(d.querySelectorAll('.input-slider-container')).map(function (el) {
             var slider = el.querySelector(':scope .input-slider');
             var sliderId = slider.getAttribute('id');
             var minValue = slider.getAttribute('data-range-value-min');
@@ -164,7 +164,7 @@ d.addEventListener("DOMContentLoaded", function(event) {
                 min: parseInt(c.getAttribute('data-range-value-min')),
                 max: parseInt(c.getAttribute('data-range-value-max'))
             }
-        }), c.noUiSlider.on("update", function(a, b) {
+        }), c.noUiSlider.on("update", function (a, b) {
             f[b].textContent = a[b]
         });
     }
@@ -194,7 +194,7 @@ d.addEventListener("DOMContentLoaded", function(event) {
                 // On the y-axis start means left and end means right
                 showGrid: false,
                 showLabel: false,
-                labelInterpolationFnc: function(value) {
+                labelInterpolationFnc: function (value) {
                     return '$' + (value / 1) + 'k';
                 }
             }
@@ -226,7 +226,7 @@ d.addEventListener("DOMContentLoaded", function(event) {
             }
         });
 
-        chart.on('draw', function(data) {
+        chart.on('draw', function (data) {
             if (data.type === 'line' || data.type === 'area') {
                 data.element.animate({
                     d: {
@@ -246,10 +246,10 @@ d.addEventListener("DOMContentLoaded", function(event) {
             series: [70, 20, 10]
         };
 
-        var sum = function(a, b) { return a + b };
+        var sum = function (a, b) { return a + b };
 
         new Chartist.Pie('.ct-chart-traffic-share', data, {
-            labelInterpolationFnc: function(value) {
+            labelInterpolationFnc: function (value) {
                 return Math.round(value / data.series.reduce(sum) * 100) + '%';
             },
             low: 0,
@@ -266,7 +266,7 @@ d.addEventListener("DOMContentLoaded", function(event) {
     }
 
     if (d.getElementById('loadOnClick')) {
-        d.getElementById('loadOnClick').addEventListener('click', function() {
+        d.getElementById('loadOnClick').addEventListener('click', function () {
             var button = this;
             var loadContent = d.getElementById('extraContent');
             var allLoaded = d.getElementById('allLoadedText');
@@ -274,7 +274,7 @@ d.addEventListener("DOMContentLoaded", function(event) {
             button.classList.add('btn-loading');
             button.setAttribute('disabled', 'true');
 
-            setTimeout(function() {
+            setTimeout(function () {
                 loadContent.style.display = 'block';
                 button.style.display = 'none';
                 allLoaded.style.display = 'block';
@@ -343,7 +343,7 @@ d.addEventListener("DOMContentLoaded", function(event) {
         const countUpStandard = new countUp.CountUp('priceStandard', 99, { startVal: 199 });
         const countUpPremium = new countUp.CountUp('pricePremium', 199, { startVal: 299 });
 
-        billingSwitchEl.addEventListener('change', function() {
+        billingSwitchEl.addEventListener('change', function () {
             if (billingSwitch.checked) {
                 countUpStandard.start();
                 countUpPremium.start();

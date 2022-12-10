@@ -1,3 +1,6 @@
+import '../pages/home/home.module.js'
+import '../pages/home/home.component.js'
+
 import '../pages/languages/languages.module.js'
 import '../pages/languages/languages.component.js'
 
@@ -15,4 +18,4 @@ import '../pages/contents/contents.component.js'
 import '../pages/contents/formContent.module.js'
 import '../pages/contents/formContent.component.js'
 
-angular.module('Pages', ['languages', 'signIn', 'users', 'votes', 'contents', 'formContent']);
+angular.module('Pages', ['home', 'languages', 'signIn', 'users', 'votes', 'contents', 'formContent']);
