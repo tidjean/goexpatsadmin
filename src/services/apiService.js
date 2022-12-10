@@ -6,6 +6,15 @@ angular.module('GoExpatsApp').factory('ApiService', function (UserService, $http
 
     var apiservice = {}
 
+    apiservice.getUrlApi = () => {
+        return bo
+    }
+
+    apiservice.getUrlMedias = () => {
+        console.log(config)
+        return config.mediaUrl
+    }
+
     //GET 
     apiservice.get = (object, action, extra = null) => {
         var user = UserService.get()
@@ -28,6 +37,27 @@ angular.module('GoExpatsApp').factory('ApiService', function (UserService, $http
             data,
             url: bo + object + "/" + action + "/?code=" + ((user != null) ? user.wechatid : ''),
         })
+    }
+
+    apiservice.upload = (file, object, action, data = null) => {
+        var user = UserService.get()
+
+        //Take the first selected file
+        var fd = new FormData();
+        fd.append("file", file);
+
+        //map all data to the formData fd
+        Object.keys(data).forEach(function (key, index) {
+            fd.append(key, data[key])
+        });
+
+        return $http.post(bo + object + "/" + action + "/?code=" + ((user != null) ? user.wechatid : ''), fd, {
+            withCredentials: true,
+            method: "POST",
+            headers: { 'Content-Type': undefined },
+            transformRequest: angular.identity
+        })
+
     }
 
     return apiservice
