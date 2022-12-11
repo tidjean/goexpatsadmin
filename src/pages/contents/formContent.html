@@ -1,8 +1,31 @@
+<!-- TOAST SAVED -->
+<div class="toast" style="position: fixed; right: 10px; bottom: 10px;" id="saved">
+    <div class="toast-header">
+        <strong class="me-auto">Notification</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body">
+        <p>Saved</p>
+    </div>
+</div>
+
+<!-- SAVE BUTTON -->
+<div class="bg-white p-2 mb-4">
+    <div class="row">
+        <div class="col-3 offset-9 text-end">
+            <button class="btn btn-primary" ng-disabled="loadingGetReference" ng-click="save()">
+                <text>Save</text>
+            </button>
+        </div>
+    </div>
+</div>
+
 <div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <h2 class="h5 mb-4">Title</h2>
+
     <div class="row">
         <div class="col-md-3">
             <div>
-                <label for="title" class="form-label">Title</label>
                 <input id="title" type="text" class="form-control" ng-model="content.title" placeholder="Title"
                     aria-label="Title">
             </div>
@@ -12,6 +35,8 @@
 </div>
 
 <div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <h2 class="h5 mb-4">Description</h2>
+
     <div class="row">
         <ng-quill-editor ng-model="content.introtext">
         </ng-quill-editor>
@@ -30,7 +55,7 @@
                 <option ng-repeat="tag in mainTags" value="{{tag.value}}">{{tag.text}}</option>
             </select>
             <select class="form-select" id="country" ng-model="content.tag" ng-if="type == 'article'">
-                <option selected>Choose a Category</option>
+                <option value="">Choose a Category</option>
                 <option ng-repeat="tag in mainTags" value="{{tag.value}}">{{tag.text}}</option>
             </select>
         </div>
@@ -38,6 +63,8 @@
 </div>
 
 <div class="bg-white rounded shadow p-2 mb-4 mt-4" ng-if="type == 'article'">
+    <h2 class="h5 mb-4">Reference</h2>
+
     <div class="row">
         <div class="col-md-3">
             <div class="input-group">
@@ -73,6 +100,8 @@
 </div>
 
 <div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <h2 class="h5 mb-4">New media</h2>
+
     <div nv-file-drop uploader="uploader" class=" bg-gray dotted well my-drop-zone">
         Drop your media here or <input type="file" nv-file-select uploader="uploader" /><br />
     </div>
@@ -87,10 +116,13 @@
 </div>
 
 <div class="bg-white rounded shadow p-2 mb-4 mt-4">
+    <h2 class="h5 mb-4">Medias</h2>
+
     <div class="row">
         <div class="col-md-2" ng-repeat="item in content.medias">
             <img ng-src="{{item.src}}" alt="{{item.src}}">
         </div>
+        <div ng-if="content.medias.length == 0">No medias</div>
     </div>
 </div>
 
@@ -98,9 +130,12 @@
     <button class="btn btn-primary" ng-click="showScope()">Get scope</button>
 </div>
 
-<div class="bg-white rounded shadow p-2 mb-4 mt-4" ng-if="!loadingGetReference">
-    <button class="btn btn-primary" ng-click="save()">
-        <text ng-if="content.id > 0">Edit</text>
-        <text ng-if="content.id == 0">Create</text>
-    </button>
+<div class="bg-white p-2 mt-4">
+    <div class="row">
+        <div class="col-3 offset-9 text-end">
+            <button class="btn btn-primary" ng-disabled="loadingGetReference" ng-click="save()">
+                <text>Save</text>
+            </button>
+        </div>
+    </div>
 </div>

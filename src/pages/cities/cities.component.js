@@ -4,7 +4,7 @@ angular.
     module('cities').
     component('cities', {
         templateUrl: config.rootPath + 'pages/cities',
-        controller: function LanguageController(ApiService, $scope, UserService, $location) {
+        controller: function LanguageController(ApiService, $scope, UserService, $location, MediaService) {
             var user = UserService.get()
             if (user == null) {
                 $location.path('/signIn');
@@ -60,8 +60,9 @@ angular.
                         id: city.id,
                         api: city.api
                     }
-                    console.log(city, data)
-                    ApiService.upload(files[0], "content", "uploadCityImage", data).then((r) => {
+
+                    console.log(files)
+                    MediaService.add(files[0], "content", "uploadCityImage", data).then((r) => {
                         if (r.data.success) {
                             loadCities()
                         } else {

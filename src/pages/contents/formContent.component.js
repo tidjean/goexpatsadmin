@@ -4,7 +4,7 @@ angular.
     module('formContent').
     component('formContent', {
         templateUrl: config.rootPath + 'pages/formContent',
-        controller: function formContentController($scope, UserService, $location, $routeParams, FileUploader, PlaceService, ArticleService) {
+        controller: function formContentController($scope, UserService, $location, $routeParams, FileUploader, PlaceService, ArticleService, MediaService) {
 
             //define variable
             $scope.uploader = new FileUploader()
@@ -12,6 +12,7 @@ angular.
             $scope.content = {}
             $scope.type = ''
             $scope.mainTags = []
+            $scope.uploader = new FileUploader()
 
             var user = UserService.get()
             if (user == null) {
@@ -22,24 +23,24 @@ angular.
                 $scope.type = type
                 $scope.loadingGetReference = true
 
+                var contentService = {}
+                switch (type) {
+                    case 'place':
+                        contentService = PlaceService
+                        contentService.getAllTags().then(r => {
+                            $scope.mainTags = r.data.obj
+                        })
+                        break;
+                    case 'article':
+                        contentService = ArticleService
+                        $scope.mainTags = contentService.getMainTags().then(r => {
+                            $scope.mainTags = r.data.obj
+                        })
+                        break;
+
+                }
+
                 if (id > 0) {
-                    var contentService = {}
-                    switch (type) {
-                        case 'place':
-                            contentService = PlaceService
-                            contentService.getAllTags().then(r => {
-                                $scope.mainTags = r.data.obj
-                            })
-                            break;
-                        case 'article':
-                            contentService = ArticleService
-                            contentService.getMainTags().then(r => {
-                                $scope.mainTags = r.data.obj
-                            })
-                            break;
-
-                    }
-
                     contentService.get(id).then(r => {
                         console.log(r)
                         $scope.content = r.data.obj
@@ -47,9 +48,11 @@ angular.
                         $scope.loadingGetReference = false
                     })
                 } else {
-                    //create a new content
+                    $scope.content = {
+                        medias: []
+                    }
+                    $scope.loadingGetReference = false
                 }
-
             }
 
             //define the function
@@ -68,6 +71,30 @@ angular.
 
             $scope.showScope = () => {
                 console.log($scope.content)
+            }
+
+            $scope.save = () => {
+                $scope.loadingGetReference = true
+
+                contentService.save($scope.content).then(r => {
+                    $('#saved').toast('show')
+
+                    //get the list of image from the uploader
+                    var medias = $scope.uploader.queue
+                    if (medias.length > 0) {
+                        medias.forEach(element => {
+                            var data = {
+                                listing_id: r.data.obj.id,
+                                mediatype: 'photo'
+                            }
+                            MediaService.add(element._file, "media", "add", data)
+                        })
+                    }
+                    $scope.loadingGetReference = false
+                    if ($routeParams.id == 0) {
+                        $location.path('/content/' + $scope.type + '/' + r.data.obj.id)
+                    }
+                })
             }
         }
     });
