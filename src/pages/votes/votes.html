@@ -22,10 +22,16 @@
             <input type="text" class="form-control" ng-model="new.title" placeholder="Title" aria-label="Title">
         </div>
         <div class="col-md-3">
-            <input type="text" ng-model="new.tag" uib-typeahead="tag as tag.value for tag in tags | filter:{value:$viewValue} | limitTo:8" class="form-control" typeahead-min-length="0">
+            <input type="text" ng-model="new.tag" placeholder="Tag"
+                uib-typeahead="tag as tag.value for tag in tags | filter:{value:$viewValue} | limitTo:8"
+                class="form-control" uib-typeahead-min-length="0"></input>
         </div>
         <div class="col-md-3">
-            <input type="text" ng-model="new.city" uib-typeahead="city as city.name for city in cities | filter:{value:$viewValue} | limitTo:8" class="form-control" typeahead-min-length="0">
+            <input type="text" ng-model="new.city" placeholder="City"
+                uib-typeahead="city as city.api for city in cities | filter:{api:$viewValue} | limitTo:8"
+                class="form-control" uib-typeahead-min-length="0" typeahead-focus-first
+                typeahead-no-results="noResults">
+            </input>
         </div>
         <div class="col-md-3">
             <button class="btn btn-primary" ng-click="newFn()">New</button>
@@ -57,14 +63,43 @@
                         <input type="checkbox" ng-model="n.state" ng-change="changeStateFn(n.id, n.state)" />
                     </td>
                     <td>{{n.tag.text}}</td>
-                    <td>{{n.nb_votes}}</td>
+                    <td>
+                        <button class="btn btn-primary" ng-click="showResultsFn($index)" data-bs-toggle="modal"
+                            data-bs-target="#ModalResult">
+                            {{n.nb_votes}}
+                        </button>
+                    </td>
                     <td>{{n.city}}</td>
                     <td>
                         <button class="btn btn-primary" ng-click="edit()">edit</button>
-                        <button class="btn btn-primary" ng-click="delFn(n.id)">Del</button>
+                        <button class="btn btn-primary" ng-click="delFn(n.id)">Delete</button>
+                        <button class="btn btn-primary" ng-click="showResultsFn($index)" data-bs-toggle="modal"
+                            data-bs-target="#ModalResult">Results</button>
                     </td>
                 </tr>
             </tbody>
         </table>
+    </div>
+</div>
+
+<!-- MODAL ADD content -->
+<div class="modal fade" id="ModalResult" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Results</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ul data-bs-dismiss="modal">
+                    <li ng-repeat="r in results">
+                        <a href="#!/content/{{r.id}}/0" class="text-capitalize">{{r.nb_votes}} - {{r.title}}</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
     </div>
 </div>

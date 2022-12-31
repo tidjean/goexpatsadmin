@@ -61,7 +61,6 @@ angular.
                         api: city.api
                     }
 
-                    console.log(files)
                     MediaService.add(files[0], "content", "uploadCityImage", data).then((r) => {
                         if (r.data.success) {
                             loadCities()

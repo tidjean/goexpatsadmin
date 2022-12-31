@@ -1,1 +1,1 @@
-angular.module('votes', []);
+angular.module('votes', ['ui.bootstrap']);

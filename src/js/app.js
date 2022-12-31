@@ -28,6 +28,9 @@ angular.
             when('/cities', {
                 template: '<cities></cities>'
             }).
+            when('/htaccess', {
+                template: '<htaccess></htaccess>'
+            }).
             when('/home', {
                 template: '<home></home>'
             }).

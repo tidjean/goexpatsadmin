@@ -12,6 +12,7 @@ import 'angular-route';
 import 'angular-animate';
 import 'angular-touch';
 import 'angular-ui-bootstrap';
+// import 'ui-bootstrap';
 import 'angular-sanitize'
 import 'bootstrap';
 import 'ng-quill';

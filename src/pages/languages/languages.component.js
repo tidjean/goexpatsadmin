@@ -1,3 +1,4 @@
+import { element } from 'angular';
 import config from '../../js/conf.js'
 
 angular.
@@ -42,9 +43,26 @@ angular.
                         }
                     })
                     $scope.key = ''
+                    $scope.save()
                 }
+
                 $scope.copyKey = (key) => {
                     $scope.search = key
+                }
+
+                //delete the entry
+                $scope.delete = (key) => {
+                    //delete the key from the array
+                    var index = -1
+                    $scope.keys.forEach((e, i) => {
+                        if (e.key == key) {
+                            index = i
+                        }
+                    });
+                    if (index > -1) { // only splice array when item is found
+                        $scope.keys.splice(index, 1); // 2nd parameter means remove one item only
+                        $scope.save
+                    }
                 }
             }
         }

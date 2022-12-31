@@ -21,4 +21,7 @@ import '../pages/contents/formContent.component.js'
 import '../pages/cities/cities.module.js'
 import '../pages/cities/cities.component.js'
 
-angular.module('Pages', ['home', 'languages', 'signIn', 'users', 'votes', 'contents', 'formContent', 'cities']);
+import '../pages/htaccess/htaccess.module.js'
+import '../pages/htaccess/htaccess.component.js'
+
+angular.module('Pages', ['home', 'languages', 'signIn', 'users', 'votes', 'contents', 'formContent', 'cities', 'htaccess']);
