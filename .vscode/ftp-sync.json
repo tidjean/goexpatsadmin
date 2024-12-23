@@ -1,0 +1,27 @@
+{
+    "remotePath": "/data/dev/api/",
+    "host": "tianjin.goexpats.com",
+    "username": "root",
+    "password": "tidpetTJX070725@$$exp@ts521458775",
+    "port": 22,
+    "secure": false,
+    "protocol": "sftp",
+    "uploadOnSave": true,
+    "passive": true,
+    "debug": false,
+    "privateKeyPath": null,
+    "passphrase": null,
+    "agent": null,
+    "allow": [],
+    "ignore": [
+        "\\.vscode",
+        "\\.git",
+        "\\.DS_Store"
+    ],
+    "generatedFiles": {
+        "extensionsToInclude": [
+            ""
+        ],
+        "path": ""
+    }
+}

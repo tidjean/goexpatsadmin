@@ -4,7 +4,7 @@ angular.
     module('users').
     component('users', { // This name is what AngularJS uses to match to the `<phone-list>` element.
         templateUrl: config.rootPath + 'pages/users',
-        controller: function UsersController($http, $scope, UserService) {
+        controller: function UsersController(ApiService, $scope, UserService, $location) {
             var user = UserService.get()
             if (user == null) {
                 $location.path('/signIn');
@@ -16,10 +16,7 @@ angular.
                 $scope.searchFn = searchFn
 
                 function searchFn() {
-                    $http({
-                        method: "GET",
-                        url: bo + "object=user&action=search&q=" + $scope.search,
-                    }).then(r => {
+                    ApiService.get("user", "search", "&q=" + $scope.search).then(r => {
                         $scope.users = r.data.obj
                     });
                 }

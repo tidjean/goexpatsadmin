@@ -1,4 +1,4 @@
-const domain = 'dev' // 'dev' or 'www
+const domain = 'www' // 'dev' or 'www
 module.exports = {
     rootPath: '/',
     apiUrl: 'https://' + domain + '.goexpats.com/api/',

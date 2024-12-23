@@ -1,0 +1,25 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../goexpatsapi"
+		},
+		{
+			"path": "../volt-v1.4.1"
+		},
+		{
+			"path": "../goexpatsapp"
+		},
+		{
+			"path": "../goexpatssite"
+		}
+	],
+	"settings": {},
+	"extensions": {
+		"recommendations": [
+			"lukasz-wronski.ftp-sync"
+		]
+	}
+}

@@ -1,4 +1,3 @@
-import { element } from 'angular';
 import config from '../../js/conf.js'
 
 angular.
